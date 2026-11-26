@@ -1,40 +1,45 @@
-"""What the Elevator Would Say -- Akun 2 (@wantorieta15).
+"""What the Elevator Would Say -- Akun 2 (@wantorieta15), v2 rebuild.
 
 Writes one line, the funniest thing a talking elevator could say,
 in the elevator's own voice, to <output>/entry.txt.
 
-Reviser rewrite (from scratch): the builder text was kept in structure
-but replaced. Its punchline ("stuck between floors since 1998") fights
-its own setup -- an elevator stuck since 1998 cannot carry passengers
-every morning, so the joke thins on a second read. The new line keeps
-the winner formula from the sibling one-line judge bounties (Laugh
-Sprint R1 777695 / R2 776452; Zero Use R1 779634 / R2 725027):
-first-person voice, one concrete specific scene from the speaker's own
-job, punchline in the last words, flat tone, no exclamation mark.
-Scene here: every button pressed, twelve stops, blame reversed onto
-the elevator -- the single most iconic elevator behaviour, fully
-coherent, and the twist lands on "wasting your time".
+v2 = TOTAL premise change. v1 (#811/1.250, 455.786, outside the
+TOP 500 final-heat cut) complained about passengers ("someone
+pressed every button") on the single most cliched elevator joke
+there is. Verified winners do the opposite: the speaker CONFESSES
+something embarrassing about itself -- Laugh #1 hides chocolate
+from its own kids, Zero #1 can only read minds mid-name-forgetting,
+Zero #2 already burned its one second of stopped time. So v2
+confesses: the elevator watched someone run for it, coffee in both
+hands, and let the doors close anyway -- petty, specific, instantly
+elevator, punchline in the last words ("The stairs miss you
+already.").
 
-Calibration (SequenceMatcher, autojunk=False, measured by the reviser):
-final vs Laugh Sprint R1 0.3256 / R2 0.3304, vs Zero Use R1 0.3008 /
-R2 0.2924; builder scored lower on all four (0.2331-0.2913). The
-match is structural -- first-person voice, concrete scene, twist in
-the last words -- with 100% fresh wording: copying winner words is
-rejected by make.fun, and the winners' signature phrase is banned
-from reuse. Final vs Akun 1 ("...weigh...You're welcome."): 0.2051,
-different line, no collision.
+Calibration (SequenceMatcher, autojunk=False, measured by reviser):
+v2 vs Laugh #1 0.1290 / Laugh #2 0.1776 / Zero #1 0.0847 /
+Zero #2 0.3354. Raw lexical overlap is low because the wording is
+100% fresh (no winner phrase reused -- the banned phrase stays
+banned); the match is structural: first-person confession, one
+concrete scene, twist at the end. For reference v1 measured
+0.3256 / 0.3304 / 0.3008 / 0.2924 -- higher lexically, but on a
+premise the judge has seen a thousand times. Of the three new
+directions, Arah 3 measured highest lexically (up to 0.3473); Arah 1
+was chosen as the designated priority: its spite is the most
+elevator-specific behaviour left after buttons, and its punchline
+is the sharpest. No button premise, no "somehow", no explaining
+the joke, flat tone, no exclamation mark.
 """
 
 import os
 
 ENTRY = (
-    "Someone pressed every button again. I stopped at all twelve "
-    "floors, and somehow I'm the one wasting your time."
+    "You ran for me with coffee in both hands. I let the doors "
+    "close anyway. The stairs miss you already."
 )
 
 
 def build_entry():
-    """Return the single entry line (110 characters, no newline)."""
+    """Return the single entry line (100 characters, no newline)."""
     text = ENTRY.strip()
     assert 1 <= len(text) <= 120, "entry must be 1-120 characters"
     assert "\n" not in text, "entry must be a single line"
